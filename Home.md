@@ -1,1 +1,3 @@
-Welcome to the awesome-blogs wiki!
+# 有趣的数学
+## 工作中的案例
+## 具体数学
