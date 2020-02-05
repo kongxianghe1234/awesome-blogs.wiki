@@ -123,7 +123,7 @@ javap -v -l -c IntegerAndInt
 
 * 如何使用JITWatch  
 主界面
-  ![JITWatch主界面](https://gitee.com/MathMiner/CDN/raw/master/resources/images/article_2/jitwatch_main.jpg "JITWatch主界面")
+  ![JITWatch主界面](https://gitee.com/MathMiner/CDN/raw/master/resources/images/article_2/jitwatch_main.jpg)
 有几个按钮，Open Log Start Config
 
  - Open
