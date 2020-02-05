@@ -103,7 +103,7 @@ Java HotSpot(TM) 64-Bit Server VM warning: PrintAssembly is enabled; turning on 
 `-XX:+UnlockDiagnosticVMOptions -XX:+UnlockDiagnosticVMOptions -XX:+TraceClassLoading -XX:+LogCompilation -XX:+PrintAssembly -XX:LogFile=f:\jit.log`
 
 详细的做法是，在eclipse里面，创建一个程序运行，得到日志和jit.log文件，这个文件后面供，jitwatch使用
-![执行](https://gitee.com/MathMiner/CDN/raw/master/resources/images/article_2/run_with_jit.jpg "调试执行")
+![执行](https://gitee.com/MathMiner/CDN/raw/master/resources/images/article_2/run_with_jit.jpg)
 
 
 问题是，这么多的系统调用栈和汇编，一下次真的很难对应上源代码，对于菜鸟是无法一眼定位出来代码行的，这时候就需要专业的工具去完成可视化分析。
@@ -123,11 +123,33 @@ javap -v -l -c IntegerAndInt
 
 * 如何使用JITWatch  
 主界面
-  ![JITWatch主界面](https://gitee.com/MathMiner/CDN/raw/master/resources/images/article_2/jitwatch_main.jpg "JITWatch主界面")
+  ![JITWatch主界面](https://gitee.com/MathMiner/CDN/raw/master/resources/images/article_2/jitwatch_main.jpg)
 有几个按钮，Open Log Start Config
 
- - Open
-   - ad 
+ - Open Log
+   - 打开刚才生成的jit.log文件
+ - Config
+   - 配置源代码路径 和 class的路径
+   - 需要把jdk的src.zip也加进去，方便后面地jdk的调试  
+   ![配置](https://gitee.com/MathMiner/CDN/raw/master/resources/images/article_2/jitwatch_confg.jpg)
+ - Start
+   - 点击start会分析日志到对应的C1 C2优化
+
+**注意点：不是所有的代码都会触发JIT的，所以我在代码最后加了遍历for打印，这一定能够触发相关java编译优化，不然是一直找不到对应的汇编代码的。**
+
+```java
+// 普通代码是不会做JIT优化的，增加大量遍历会，启动编译优化。默认jvm是-Xmixed的
+// 用jitwatch还是花费了不少时间的..并不是那么快的
+for (long i = 0; i < 2000000L; i++) {
+  System.out.println(i);
+}
+```
+* 详细分析:
+  ![配置](https://gitee.com/MathMiner/CDN/raw/master/resources/images/article_2/integer_and_int_01.jpg)
+
+如图所示：
+1. line8:是比较integer100和100，利用jitwatch看bytecode line25: 直接调用了Integer.intValue() 这就证明了，如此比较是通过integer自动拆箱成int，去完成的。
+然后查看line30:if_icmpne 比较数值类型，得到和猜想一样的证明方法。
 
 # 参考资料
 https://blog.csdn.net/baidu_33116785/article/details/52238747  
