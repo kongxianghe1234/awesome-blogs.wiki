@@ -147,9 +147,19 @@ for (long i = 0; i < 2000000L; i++) {
 * 详细分析:
   ![配置](https://gitee.com/MathMiner/CDN/raw/master/resources/images/article_2/integer_and_int_01.jpg)
 
+查看详情：由于JVM是分层编译，所以需要全部查看过所有的编译级别看过后才能看清楚。  
+\#1 C1/Level3/OSR  
+\#2 C1/Level3
+\#3 C2/Level4/OSR
+
 如图所示：
 1. line8:是比较integer100和100，利用jitwatch看bytecode line25: 直接调用了Integer.intValue() 这就证明了，如此比较是通过integer自动拆箱成int，去完成的。
 然后查看line30:if_icmpne 比较数值类型，得到和猜想一样的证明方法。
+
+# 思考：
+1. 还有一种sandbox的没实验过，后面有机会可以多尝试一下这一种查看方式。
+2. 基本上代码如果比较少的话，javap也是不错的定位方式，一般class的字节码，已经足够了。 
+3. 复杂的程序如果需要调试，还是需要采用jitwatch和hsdis混合使用才能达到最快的调试速度。
 
 # 参考资料
 https://blog.csdn.net/baidu_33116785/article/details/52238747  
