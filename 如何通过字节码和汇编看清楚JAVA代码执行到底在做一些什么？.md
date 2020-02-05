@@ -103,7 +103,7 @@ Java HotSpot(TM) 64-Bit Server VM warning: PrintAssembly is enabled; turning on 
 `-XX:+UnlockDiagnosticVMOptions -XX:+UnlockDiagnosticVMOptions -XX:+TraceClassLoading -XX:+LogCompilation -XX:+PrintAssembly -XX:LogFile=f:\jit.log`
 
 详细的做法是，在eclipse里面，创建一个程序运行，得到日志和jit.log文件，这个文件后面供，jitwatch使用
-![执行](resources\images\article_2\run_with_jit.jpg "调试执行")
+![执行](https://gitee.com/MathMiner/CDN/raw/master/resources/images/article_2/run_with_jit.jpg "调试执行")
 
 
 问题是，这么多的系统调用栈和汇编，一下次真的很难对应上源代码，对于菜鸟是无法一眼定位出来代码行的，这时候就需要专业的工具去完成可视化分析。
@@ -123,7 +123,7 @@ javap -v -l -c IntegerAndInt
 
 * 如何使用JITWatch  
 主界面
-  ![JITWatch主界面](resources\images\article_2\jitwatch_main.jpg "JITWatch主界面")
+  ![JITWatch主界面](https://gitee.com/MathMiner/CDN/raw/master/resources/images/article_2/jitwatch_main.jpg "JITWatch主界面")
 有几个按钮，Open Log Start Config
 
  - Open
