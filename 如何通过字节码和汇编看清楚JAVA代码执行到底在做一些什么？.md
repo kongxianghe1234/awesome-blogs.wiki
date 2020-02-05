@@ -102,6 +102,10 @@ Java HotSpot(TM) 64-Bit Server VM warning: PrintAssembly is enabled; turning on 
 在你执行的java程序增加以下的VM参数，就可以打印出来，汇编调用
 `-XX:+UnlockDiagnosticVMOptions -XX:+UnlockDiagnosticVMOptions -XX:+TraceClassLoading -XX:+LogCompilation -XX:+PrintAssembly -XX:LogFile=f:\jit.log`
 
+详细的做法是，在eclipse里面，创建一个程序运行，得到日志和jit.log文件，这个文件后面供，jitwatch使用
+![执行](resources\images\article_2\run_with_jit.jpg "调试执行")
+
+
 问题是，这么多的系统调用栈和汇编，一下次真的很难对应上源代码，对于菜鸟是无法一眼定位出来代码行的，这时候就需要专业的工具去完成可视化分析。
 -XX:LogFile的目的就是生成日志文件，供JITWatch去分析
 
@@ -110,6 +114,24 @@ Java HotSpot(TM) 64-Bit Server VM warning: PrintAssembly is enabled; turning on 
 javac -encoding UTF-8 -g test/test/IntegerAndInt.java
 javap -v -l -c IntegerAndInt
 ```
+* 安装调试JITWatch  
+   源码下载：https://github.com/AdoptOpenJDK/jitwatch  
+   启动执行
+   ```
+   mvn clean compile exec:java
+   ```
 
+* 如何使用JITWatch  
+主界面
+  ![JITWatch主界面](resources\images\article_2\jitwatch_main.jpg "JITWatch主界面")
+有几个按钮，Open Log Start Config
+
+ - Open
+   - ad 
 
 # 参考资料
+https://blog.csdn.net/baidu_33116785/article/details/52238747  
+https://blog.csdn.net/yizishou/article/details/53423409   
+https://dropzone.nfshost.com/hsdis/   
+https://github.com/AdoptOpenJDK/jitwatch   
+https://blog.csdn.net/baidu_33116785/article/details/52238747
