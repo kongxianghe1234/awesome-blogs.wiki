@@ -149,8 +149,8 @@ for (long i = 0; i < 2000000L; i++) {
 
 查看详情：由于JVM是分层编译，所以需要全部查看过所有的编译级别看过后才能看清楚。  
 \#1 C1/Level3/OSR  
-\#2 C1/Level3
-\#3 C2/Level4/OSR
+\#2 C1/Level3  
+\#3 C2/Level4/OSR  
 
 如图所示：
 1. line8:是比较integer100和100，利用jitwatch看bytecode line25: 直接调用了Integer.intValue() 这就证明了，如此比较是通过integer自动拆箱成int，去完成的。
