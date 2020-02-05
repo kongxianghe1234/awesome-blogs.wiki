@@ -94,8 +94,16 @@ Java HotSpot(TM) 64-Bit Server VM warning: PrintAssembly is enabled; turning on 
 ```
 
 这时候需要编译hsdis这个包，由于windows上没有现成的dll可用。  
-[如何编译](https://dropzone.nfshost.com/hsdis/)  
+
+方法一：
+hsdis原项目其实在sourceforce上有对应的bin可以使用
+[直接下载](https://sourceforge.net/projects/fcml/files/fcml-1.1.3/hsdis-1.1.3-win32-amd64.zip)
+
+方法二： 编译是网上的比较多的使用hsdis的用法
+[如何编译](https://dropzone.nfshost.com/hsdis/)
 [国内成功编译blog](https://blog.csdn.net/yizishou/article/details/53423409)  
+
+我两种方法都实验过，都可以用，第一个包比较小，不过是官方的，编译的有点大，不过也能用。
 暂时不多解释，认为你搞定了这个包，hsdis-amd64.dll  -- 放在%JAVA_HOME%\jre\bin\server   不能放在java/jre下，要放在jdk/jre下，cmd需要重新开一个来重新执行，可以等一会。
 
 如何确认：
@@ -167,3 +175,4 @@ https://blog.csdn.net/yizishou/article/details/53423409
 https://dropzone.nfshost.com/hsdis/   
 https://github.com/AdoptOpenJDK/jitwatch   
 https://blog.csdn.net/baidu_33116785/article/details/52238747
+https://blog.csdn.net/J080624/article/details/85318895
